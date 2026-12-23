@@ -1,0 +1,134 @@
+{
+  "model": {
+    "inertia": 0.229195,
+    "mgl": 4.4145,
+    "u_max": 2.0,
+    "timestep": 0.002,
+    "sim_time_s": 8.0
+  },
+  "criteria": {
+    "tail_seconds": 1.0,
+    "tol_angle_rad": 0.05,
+    "tol_omega_rad_s": 0.2
+  },
+  "controllers": {
+    "energy_shaping+lqr": {
+      "controller": "energy_shaping+lqr",
+      "success": 5,
+      "total": 5,
+      "mean_settle_time_s": 2.07,
+      "max_settle_time_s": 2.416,
+      "episodes": [
+        {
+          "theta0": 3.141592653589793,
+          "mode_end": "lqr",
+          "success": true,
+          "settle_time_s": 2.416,
+          "final_theta": 0.0,
+          "final_omega": -0.0,
+          "max_abs_torque": 2.0,
+          "label": "bottom"
+        },
+        {
+          "theta0": 2.641592653589793,
+          "mode_end": "lqr",
+          "success": true,
+          "settle_time_s": 2.358,
+          "final_theta": 0.0,
+          "final_omega": -0.0,
+          "max_abs_torque": 2.0,
+          "label": "bottom -0.5"
+        },
+        {
+          "theta0": 3.641592653589793,
+          "mode_end": "lqr",
+          "success": true,
+          "settle_time_s": 2.366,
+          "final_theta": -0.0,
+          "final_omega": 0.0,
+          "max_abs_torque": 2.0,
+          "label": "bottom +0.5"
+        },
+        {
+          "theta0": 2.141592653589793,
+          "mode_end": "lqr",
+          "success": true,
+          "settle_time_s": 1.606,
+          "final_theta": -0.0,
+          "final_omega": 0.0,
+          "max_abs_torque": 2.0,
+          "label": "bottom -1.0"
+        },
+        {
+          "theta0": 4.141592653589793,
+          "mode_end": "lqr",
+          "success": true,
+          "settle_time_s": 1.606,
+          "final_theta": 0.0,
+          "final_omega": -0.0,
+          "max_abs_torque": 2.0,
+          "label": "bottom +1.0"
+        }
+      ]
+    },
+    "pd_baseline": {
+      "controller": "pd_baseline",
+      "success": 0,
+      "total": 5,
+      "mean_settle_time_s": null,
+      "max_settle_time_s": null,
+      "episodes": [
+        {
+          "theta0": 3.141592653589793,
+          "mode_end": "pd",
+          "success": false,
+          "settle_time_s": null,
+          "final_theta": -3.1416,
+          "final_omega": 0.0,
+          "max_abs_torque": 0.0,
+          "label": "bottom"
+        },
+        {
+          "theta0": 2.641592653589793,
+          "mode_end": "pd",
+          "success": false,
+          "settle_time_s": null,
+          "final_theta": 2.6753,
+          "final_omega": 0.1022,
+          "max_abs_torque": 2.0,
+          "label": "bottom -0.5"
+        },
+        {
+          "theta0": 3.641592653589793,
+          "mode_end": "pd",
+          "success": false,
+          "settle_time_s": null,
+          "final_theta": -2.6753,
+          "final_omega": -0.1022,
+          "max_abs_torque": 2.0,
+          "label": "bottom +0.5"
+        },
+        {
+          "theta0": 2.141592653589793,
+          "mode_end": "pd",
+          "success": false,
+          "settle_time_s": null,
+          "final_theta": -2.7774,
+          "final_omega": 0.4919,
+          "max_abs_torque": 2.0,
+          "label": "bottom -1.0"
+        },
+        {
+          "theta0": 4.141592653589793,
+          "mode_end": "pd",
+          "success": false,
+          "settle_time_s": null,
+          "final_theta": 2.7774,
+          "final_omega": -0.4919,
+          "max_abs_torque": 2.0,
+          "label": "bottom +1.0"
+        }
+      ]
+    }
+  }
+}

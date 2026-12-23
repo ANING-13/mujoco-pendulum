@@ -1,0 +1,22 @@
+<mujoco model="torque-pendulum">
+  <!-- 单摆：绕 y 轴转动，theta = 0 为竖直向上（不稳定平衡），theta = pi 为竖直向下。
+       力矩限幅 ±2 N·m，小于重力矩系数 mgl ≈ 4.4 N·m，
+       因此无法靠静力矩直接把摆杆"掰"起来，必须靠摆动积累能量（摆起）。 -->
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <default>
+    <joint damping="0.01" armature="0.01"/>
+  </default>
+
+  <worldbody>
+    <body name="pole" pos="0 0 0">
+      <joint name="hinge" type="hinge" axis="0 1 0"/>
+      <geom name="rod" type="capsule" fromto="0 0 0 0 0 0.5" size="0.02" mass="0.2"/>
+      <geom name="bob" type="sphere" pos="0 0 0.5" size="0.08" mass="0.8"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="torque" joint="hinge" gear="1" ctrllimited="true" ctrlrange="-2 2"/>
+  </actuator>
+</mujoco>
